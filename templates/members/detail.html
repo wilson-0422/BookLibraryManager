@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ member.name }} - 会员详情{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3><i class="bi bi-person"></i> 会员详情</h3>
+  <div>
+    <a href="{{ url_for('members.edit', member_id=member.id) }}" class="btn btn-outline-secondary"><i class="bi bi-pencil"></i> 编辑</a>
+    <a href="{{ url_for('members.list_members') }}" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> 返回</a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title">{{ member.name }}</h4>
+        <table class="table table-borderless mt-3">
+          <tr><th width="100">卡号</th><td>{{ member.card_number }}</td></tr>
+          <tr><th>性别</th><td>{{ member.gender or '-' }}</td></tr>
+          <tr><th>电话</th><td>{{ member.phone or '-' }}</td></tr>
+          <tr><th>邮箱</th><td>{{ member.email or '-' }}</td></tr>
+          <tr><th>地址</th><td>{{ member.address or '-' }}</td></tr>
+          <tr><th>会员类型</th>
+            <td>
+              {% if member.membership_type == 'premium' %}
+                <span class="badge bg-warning text-dark">高级会员</span>
+              {% else %}
+                <span class="badge bg-secondary">普通会员</span>
+              {% endif %}
+            </td>
+          </tr>
+          <tr><th>最大借阅量</th><td>{{ member.max_borrow_limit }} 本</td></tr>
+          <tr><th>状态</th>
+            <td>
+              {% if member.is_active %}
+                <span class="badge bg-success">正常</span>
+              {% else %}
+                <span class="badge bg-danger">停用</span>
+              {% endif %}
+            </td>
+          </tr>
+          <tr><th>注册时间</th><td>{{ member.registered_at }}</td></tr>
+          <tr><th>未缴罚款</th><td><strong class="text-danger">¥{{ "%.2f"|format(fines_total) }}</strong></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">快速操作</h6>
+        <div class="d-grid gap-2">
+          <a href="{{ url_for('borrows.create') }}?member_id={{ member.id }}" class="btn btn-success btn-sm">
+            <i class="bi bi-arrow-left-right"></i> 借阅登记
+          </a>
+          <a href="{{ url_for('borrows.list_borrows') }}?member_id={{ member.id }}" class="btn btn-info btn-sm">
+            <i class="bi bi-list-ul"></i> 借阅记录
+          </a>
+          <a href="{{ url_for('fines.list_fines') }}?member_id={{ member.id }}" class="btn btn-warning btn-sm">
+            <i class="bi bi-cash-coin"></i> 罚款记录
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

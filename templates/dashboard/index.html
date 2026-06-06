@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}仪表盘 - 图书管理系统{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-speedometer2"></i> 仪表盘</h3>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm border-primary">
+      <div class="card-body text-center">
+        <i class="bi bi-book display-3 text-primary"></i>
+        <h5 class="mt-2">图书</h5>
+        <div class="row mt-3">
+          <div class="col-6">
+            <div class="fs-2 fw-bold text-primary">{{ book_stats.total }}</div>
+            <small class="text-muted">总藏书</small>
+          </div>
+          <div class="col-6">
+            <div class="fs-2 fw-bold text-success">{{ book_stats.available }}</div>
+            <small class="text-muted">可借</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm border-success">
+      <div class="card-body text-center">
+        <i class="bi bi-people display-3 text-success"></i>
+        <h5 class="mt-2">会员</h5>
+        <div class="row mt-3">
+          <div class="col-6">
+            <div class="fs-2 fw-bold text-success">{{ member_stats.total }}</div>
+            <small class="text-muted">总会员</small>
+          </div>
+          <div class="col-6">
+            <div class="fs-2 fw-bold text-primary">{{ member_stats.active }}</div>
+            <small class="text-muted">活跃</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm border-warning">
+      <div class="card-body text-center">
+        <i class="bi bi-arrow-left-right display-3 text-warning"></i>
+        <h5 class="mt-2">借阅</h5>
+        <div class="row mt-3">
+          <div class="col-4">
+            <div class="fs-2 fw-bold text-warning">{{ borrow_stats.total_borrowed }}</div>
+            <small class="text-muted">在借</small>
+          </div>
+          <div class="col-4">
+            <div class="fs-2 fw-bold text-danger">{{ borrow_stats.total_overdue }}</div>
+            <small class="text-muted">逾期</small>
+          </div>
+          <div class="col-4">
+            <div class="fs-2 fw-bold text-success">{{ borrow_stats.total_returned }}</div>
+            <small class="text-muted">已还</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-clock"></i> 预约统计</h5>
+      </div>
+      <div class="card-body">
+        <div class="d-flex justify-content-around">
+          <div class="text-center">
+            <div class="fs-2 fw-bold">{{ reservation_stats.total }}</div>
+            <small class="text-muted">总预约</small>
+          </div>
+          <div class="text-center">
+            <div class="fs-2 fw-bold text-warning">{{ reservation_stats.pending }}</div>
+            <small class="text-muted">待处理</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-cash-coin"></i> 罚款统计</h5>
+      </div>
+      <div class="card-body">
+        <div class="d-flex justify-content-around">
+          <div class="text-center">
+            <div class="fs-2 fw-bold text-danger">{{ fine_stats.total_unpaid }}</div>
+            <small class="text-muted">未缴纳</small>
+            <div class="text-danger">¥{{ "%.2f"|format(fine_stats.total_amount_unpaid) }}</div>
+          </div>
+          <div class="text-center">
+            <div class="fs-2 fw-bold text-success">{{ fine_stats.total_paid }}</div>
+            <small class="text-muted">已缴纳</small>
+            <div class="text-success">¥{{ "%.2f"|format(fine_stats.total_amount_paid) }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-pie-chart"></i> 分类统计</h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          {% for cat in book_stats.categories %}
+            {% if cat.category %}
+            <div class="col-md-3 col-6 mb-2">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary">{{ cat.category }}</span>
+                <span class="fw-bold">{{ cat.cnt }} 本</span>
+              </div>
+            </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

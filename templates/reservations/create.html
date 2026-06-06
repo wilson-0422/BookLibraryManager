@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}新增预约 - 图书管理系统{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3><i class="bi bi-plus-circle"></i> 新增预约</h3>
+  <a href="{{ url_for('reservations.list_reservations') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> 返回</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">选择图书 <span class="text-danger">*</span></label>
+          <select name="book_id" class="form-select" required>
+            <option value="">请选择图书</option>
+            {% for book in books %}
+              <option value="{{ book.id }}" {% if request.args.get('book_id')|int == book.id %}selected{% endif %}>
+                {{ book.title }} ({{ book.author }}) {% if book.available_copies == 0 %}— 已借完{% endif %}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">选择会员 <span class="text-danger">*</span></label>
+          <select name="member_id" class="form-select" required>
+            <option value="">请选择会员</option>
+            {% for member in members %}
+              {% if member.is_active %}
+              <option value="{{ member.id }}" {% if request.args.get('member_id')|int == member.id %}selected{% endif %}>
+                {{ member.name }} ({{ member.card_number }})
+              </option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-12">
+          <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> 预约将在3天后自动过期，请在有效期内完成借阅。
+          </div>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 确认预约</button>
+          <a href="{{ url_for('reservations.list_reservations') }}" class="btn btn-secondary">取消</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}罚款管理 - 图书管理系统{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3><i class="bi bi-cash-coin"></i> 罚款管理</h3>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form method="get" class="row g-2">
+      <div class="col-md-3">
+        <select name="status" class="form-select">
+          <option value="">全部状态</option>
+          <option value="unpaid" {% if status == 'unpaid' %}selected{% endif %}>未缴纳</option>
+          <option value="paid" {% if status == 'paid' %}selected{% endif %}>已缴纳</option>
+          <option value="waived" {% if status == 'waived' %}selected{% endif %}>已免除</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <input type="number" name="member_id" class="form-control" placeholder="按会员ID筛选" value="{{ member_id or '' }}">
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn btn-outline-primary w-100"><i class="bi bi-search"></i> 筛选</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>图书</th>
+          <th>会员</th>
+          <th>金额</th>
+          <th>原因</th>
+          <th>借阅日期</th>
+          <th>应还日期</th>
+          <th>状态</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for fine in fines %}
+        <tr>
+          <td>{{ fine.id }}</td>
+          <td>{{ fine.book_title }}</td>
+          <td><a href="{{ url_for('members.detail', member_id=fine.member_id) }}" class="text-decoration-none">{{ fine.member_name }}</a></td>
+          <td><strong class="text-danger">¥{{ "%.2f"|format(fine.amount) }}</strong></td>
+          <td>{{ fine.reason }}</td>
+          <td><small>{{ fine.borrow_date[:10] if fine.borrow_date else '-' }}</small></td>
+          <td><small>{{ fine.due_date[:10] if fine.due_date else '-' }}</small></td>
+          <td>
+            {% if fine.status == 'unpaid' %}
+              <span class="badge bg-danger">未缴纳</span>
+            {% elif fine.status == 'paid' %}
+              <span class="badge bg-success">已缴纳</span>
+            {% else %}
+              <span class="badge bg-secondary">已免除</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if fine.status == 'unpaid' %}
+              <form method="post" action="{{ url_for('fines.pay', fine_id=fine.id) }}" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-success" title="缴纳"><i class="bi bi-cash"></i> 缴纳</button>
+              </form>
+              {% if current_user.role == 'admin' %}
+              <form method="post" action="{{ url_for('fines.waive', fine_id=fine.id) }}" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-outline-warning" title="免除"><i class="bi bi-shield-check"></i> 免除</button>
+              </form>
+              {% endif %}
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center text-muted py-4">暂无罚款记录</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if total_pages > 1 %}
+<nav class="mt-3">
+  <ul class="pagination justify-content-center">
+    <li class="page-item {% if page <= 1 %}disabled{% endif %}">
+      <a class="page-link" href="?page={{ page-1 }}&status={{ status }}&member_id={{ member_id or '' }}">上一页</a>
+    </li>
+    {% for p in range(1, total_pages+1) %}
+      <li class="page-item {% if p == page %}active{% endif %}">
+        <a class="page-link" href="?page={{ p }}&status={{ status }}&member_id={{ member_id or '' }}">{{ p }}</a>
+      </li>
+    {% endfor %}
+    <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
+      <a class="page-link" href="?page={{ page+1 }}&status={{ status }}&member_id={{ member_id or '' }}">下一页</a>
+    </li>
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

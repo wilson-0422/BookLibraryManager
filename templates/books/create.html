@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}添加图书 - 图书管理系统{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3><i class="bi bi-plus-circle"></i> 添加图书</h3>
+  <a href="{{ url_for('books.list_books') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> 返回</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">ISBN <span class="text-danger">*</span></label>
+          <input type="text" name="isbn" class="form-control" value="{{ form_data.get('isbn', '') }}" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">书名 <span class="text-danger">*</span></label>
+          <input type="text" name="title" class="form-control" value="{{ form_data.get('title', '') }}" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">作者 <span class="text-danger">*</span></label>
+          <input type="text" name="author" class="form-control" value="{{ form_data.get('author', '') }}" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">出版社</label>
+          <input type="text" name="publisher" class="form-control" value="{{ form_data.get('publisher', '') }}">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">出版年份</label>
+          <input type="number" name="publish_year" class="form-control" value="{{ form_data.get('publish_year', '') }}">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">分类</label>
+          <input type="text" name="category" class="form-control" value="{{ form_data.get('category', '') }}" placeholder="如：计算机科学、小说">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">库存数量</label>
+          <input type="number" name="total_copies" class="form-control" value="{{ form_data.get('total_copies', '1') }}" min="1">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">存放位置</label>
+          <input type="text" name="location" class="form-control" value="{{ form_data.get('location', '') }}" placeholder="如：A-01-01">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">封面URL</label>
+          <input type="url" name="cover_url" class="form-control" value="{{ form_data.get('cover_url', '') }}">
+        </div>
+        <div class="col-12">
+          <label class="form-label">描述</label>
+          <textarea name="description" class="form-control" rows="3">{{ form_data.get('description', '') }}</textarea>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 保存</button>
+          <a href="{{ url_for('books.list_books') }}" class="btn btn-secondary">取消</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

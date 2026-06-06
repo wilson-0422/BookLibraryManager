@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}添加会员 - 图书管理系统{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3><i class="bi bi-person-plus"></i> 添加会员</h3>
+  <a href="{{ url_for('members.list_members') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> 返回</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">卡号 <span class="text-danger">*</span></label>
+          <input type="text" name="card_number" class="form-control" value="{{ form_data.get('card_number', '') }}" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">姓名 <span class="text-danger">*</span></label>
+          <input type="text" name="name" class="form-control" value="{{ form_data.get('name', '') }}" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">性别</label>
+          <select name="gender" class="form-select">
+            <option value="">请选择</option>
+            <option value="男" {% if form_data.get('gender') == '男' %}selected{% endif %}>男</option>
+            <option value="女" {% if form_data.get('gender') == '女' %}selected{% endif %}>女</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">电话</label>
+          <input type="text" name="phone" class="form-control" value="{{ form_data.get('phone', '') }}">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">邮箱</label>
+          <input type="email" name="email" class="form-control" value="{{ form_data.get('email', '') }}">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">会员类型</label>
+          <select name="membership_type" class="form-select">
+            <option value="regular" {% if form_data.get('membership_type') == 'regular' %}selected{% endif %}>普通会员 (5本)</option>
+            <option value="premium" {% if form_data.get('membership_type') == 'premium' %}selected{% endif %}>高级会员 (10本)</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label">地址</label>
+          <input type="text" name="address" class="form-control" value="{{ form_data.get('address', '') }}">
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 保存</button>
+          <a href="{{ url_for('members.list_members') }}" class="btn btn-secondary">取消</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

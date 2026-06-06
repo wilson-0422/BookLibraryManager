@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}个人资料 - 图书管理系统{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h3 class="mb-4"><i class="bi bi-person"></i> 个人资料</h3>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <table class="table table-borderless">
+          <tr><th width="120">用户名</th><td>{{ user.username }}</td></tr>
+          <tr><th>显示名称</th><td>{{ user.display_name }}</td></tr>
+          <tr><th>角色</th><td><span class="badge bg-primary">{{ user.role }}</span></td></tr>
+          <tr><th>邮箱</th><td>{{ user.email or '未设置' }}</td></tr>
+          <tr><th>注册时间</th><td>{{ user.created_at }}</td></tr>
+          <tr><th>状态</th><td>{% if user.is_active %}<span class="text-success">正常</span>{% else %}<span class="text-danger">停用</span>{% endif %}</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
